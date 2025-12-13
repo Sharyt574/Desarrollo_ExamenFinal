@@ -1,9 +1,9 @@
 <template>
   <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
     <div class="container-fluid">
-      <router-link class="navbar-brand" to="/">
-        <i class="bi bi-house-door-fill me-2"></i>
-        Mi Tienda
+      <router-link class="navbar-brand" to="/products">
+        <i class="bi bi-shop me-2"></i>
+        SharStore
       </router-link>
       
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -12,7 +12,6 @@
       
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav me-auto">
-         
           <li class="nav-item">
             <router-link class="nav-link" to="/users">
               <i class="bi bi-people-fill me-1"></i>

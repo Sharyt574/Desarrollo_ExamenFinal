@@ -2,14 +2,11 @@ import { createRouter, createWebHistory } from 'vue-router'
 import LoginView from '../views/LoginView.vue'
 import UsersView from '../views/UsersView.vue'
 import ProductsView from '../views/ProductsView.vue'
-import HomeView from '../views/HomeView.vue'
 
 const routes = [
   {
     path: '/',
-    name: 'home',
-    component: HomeView,
-    meta: { requiresAuth: true }
+    redirect: '/products' // Redirigir directamente a productos
   },
   {
     path: '/login',
@@ -43,9 +40,9 @@ router.beforeEach((to, from, next) => {
   if (to.meta.requiresAuth && !isAuthenticated) {
     next('/login')
   } 
-  // Si el usuario está autenticado y trata de ir al login, redirigir al home
+  // Si el usuario está autenticado y trata de ir al login, redirigir a productos
   else if (to.name === 'login' && isAuthenticated) {
-    next('/')
+    next('/products')
   } 
   else {
     next()
